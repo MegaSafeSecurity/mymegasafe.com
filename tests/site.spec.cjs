@@ -71,3 +71,33 @@ test("media lightbox opens and closes with Escape", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
 });
+
+
+test("footer social area contains only Instagram and Facebook", async ({ page }) => {
+  await page.goto("/");
+  const links = page.locator(".footer-links a");
+  await expect(links).toHaveCount(2);
+  await expect(links.nth(0)).toHaveAttribute("href", "https://www.instagram.com/mymegasafe.security/");
+  await expect(links.nth(1)).toHaveAttribute("href", "https://www.facebook.com/profile.php?id=61595541728299");
+  await expect(page.locator(".footer-links p")).toHaveText("Follow MEGA SAFE");
+});
+
+test("responsive layouts fit common phone, tablet and desktop widths without zoom", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth
+    }));
+    expect(dimensions.document, `document overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+    expect(dimensions.body, `body overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+  }
+});
+
+test("headings use the refined Manrope display typeface", async ({ page }) => {
+  await page.goto("/");
+  const font = await page.locator(".hero h1").evaluate((element) => getComputedStyle(element).fontFamily);
+  expect(font).toContain("Manrope");
+});
