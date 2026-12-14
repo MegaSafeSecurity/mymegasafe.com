@@ -1,0 +1,40 @@
+name: Website UI quality
+
+on:
+  push:
+    branches: [main, uiux-professional-refresh-2026-12]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-quality:
+    name: Playwright browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock @playwright/test@1.66.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run website smoke tests
+        run: npx playwright test
+      - name: Upload browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-safe-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
