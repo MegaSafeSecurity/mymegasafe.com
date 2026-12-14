@@ -4,7 +4,7 @@ A responsive static corporate website for GitHub Pages. Built with plain HTML, C
 
 ## Homepage and corporate pages
 
-- `index.html` — main homepage, About Mega Safe, Director's Message, Company Information, sectors, media, licences and proposal request.
+- `index.html` — main homepage, About Mega Safe Security Services Sdn Bhd, Director's Message, Company Information, sectors, media, licences and proposal request.
 - `pages/vision-mission.html` — Vision & Mission.
 - `pages/our-company.html` — Company introduction and company goals.
 - `pages/management-organisation.html` — management and organisation chart.
@@ -16,7 +16,7 @@ The Explore menu opens these detailed corporate pages separately, keeping the ho
 
 ## Assets
 
-All original supplied Mega Safe assets are retained in `assets/mega-safe/`, including the logo, director portrait, organisation chart, company profile PDF, company reference image and media photographs.
+All original supplied Mega Safe Security Services Sdn Bhd assets are retained in `assets/mega-safe/`, including the logo, director portrait, organisation chart, company profile PDF, company reference image and media photographs.
 
 ## Edit and preview
 
