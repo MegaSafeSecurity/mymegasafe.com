@@ -1,4 +1,4 @@
-/* Mega Safe corporate navigation and layout refinement */
+/* Mega Safe Security Services Sdn Bhd corporate navigation and layout refinement */
 :root{--nav-shadow:0 22px 60px rgba(3,10,20,.18)}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 .site-header{z-index:100;gap:24px;min-height:82px;padding-top:12px;padding-bottom:12px;background:rgba(8,15,25,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
@@ -54,7 +54,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .preview-more{display:inline-flex}
 @media(max-width:680px){.corporate-menu{grid-template-columns:1fr 1fr;gap:0 12px}.corporate-menu a{font-size:11px;padding:10px 0}.preview-grid,.preview-projects{grid-template-columns:1fr}.preview-card{min-height:180px}.preview-projects article{min-height:120px}.home-preview{padding-top:78px;padding-bottom:72px}}
 
-/* Mega Safe interaction polish: right-aligned 3-line Explore control */
+/* Mega Safe Security Services Sdn Bhd interaction polish: right-aligned 3-line Explore control */
 .header-tools{display:flex;align-items:center;gap:14px;margin-left:auto;flex-shrink:0}
 .header-cta{margin-left:0;white-space:nowrap}
 .explore-toggle{width:46px;height:42px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(243,217,133,.65);border-radius:3px;background:rgba(255,255,255,.055);color:#fff;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
