@@ -21,6 +21,6 @@
 - [x] Inspect repository tree, clean Git status, page structure and shared CSS/JS.
 - [x] Establish design tokens and responsive shared styling.
 - [x] Correct homepage brand hierarchy, CTA and visible quotation form labels.
-- [ ] Add Playwright smoke tests for title hierarchy, credentials, navigation, mobile overflow, form and lightbox.
-- [ ] Add GitHub Actions quality workflow.
+- [x] Add Playwright smoke tests for title hierarchy, credentials, navigation, mobile overflow, form and lightbox.
+- [x] Add GitHub Actions quality workflow.
 - [ ] Run tests, review diff, open PR, merge after checks and verify live deployment.
