@@ -1,0 +1,73 @@
+const { test, expect } = require("@playwright/test");
+
+test("homepage uses the approved MEGA SAFE brand hierarchy", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".hero-brand")).toHaveText("MEGA SAFE");
+  await expect(page.locator(".hero-sub")).toHaveText("SECURITY SERVICES SDN BHD");
+  await expect(page.locator(".hero-actions a").first()).toContainText("Request a Proposal");
+});
+
+test("KDN licence and SSM incorporation dates remain distinct", async ({ page }) => {
+  await page.goto("/");
+  const credentials = page.locator("#credentials .credentials-grid article");
+  await expect(credentials.nth(0)).toContainText("KDN");
+  await expect(credentials.nth(0)).toContainText("SINCE 2014");
+  await expect(credentials.nth(2)).toContainText("SSM");
+  await expect(credentials.nth(2)).toContainText("SINCE 2003");
+});
+
+test("Explore menu opens and links to the services page", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".explore-toggle").click();
+  const servicesLink = page.locator("#explore-panel a[href='pages/our-services.html']");
+  await expect(servicesLink).toBeVisible();
+  await servicesLink.click();
+  await expect(page).toHaveURL(/pages\/our-services\.html$/);
+  await expect(page.locator("main h1")).toContainText("Our Services");
+});
+
+test("all corporate pages load with a main heading", async ({ page }) => {
+  const routes = [
+    "pages/our-company.html",
+    "pages/our-services.html",
+    "pages/management-organisation.html",
+    "pages/our-office.html",
+    "pages/projects-experience.html",
+    "pages/vision-mission.html"
+  ];
+  for (const route of routes) {
+    const response = await page.goto("/" + route);
+    expect(response && response.status(), route).toBe(200);
+    await expect(page.locator("main h1").first(), route).toBeVisible();
+  }
+});
+
+test("mobile homepage has no horizontal overflow and visible form labels", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const widths = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth
+  }));
+  expect(widths.content).toBeLessThanOrEqual(widths.viewport);
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await expect(page.locator("#quotation-form label").first()).toContainText("Name / Contact Person");
+  await expect(page.locator("#quotation-form input[name='name']")).toBeRequired();
+});
+
+test("quotation form blocks empty submissions using native validation", async ({ page }) => {
+  await page.goto("/#contact");
+  await page.getByRole("button", { name: /Send via WhatsApp/i }).click();
+  const isValid = await page.locator("#quotation-form input[name='name']").evaluate((input) => input.validity.valid);
+  expect(isValid).toBe(false);
+});
+
+test("media lightbox opens and closes with Escape", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.locator("[data-lightbox]").first();
+  await trigger.click();
+  const dialog = page.locator("#lightbox");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
