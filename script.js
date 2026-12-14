@@ -42,7 +42,7 @@
   document.querySelectorAll("[data-lightbox]").forEach((trigger) => trigger.addEventListener("click", () => {
     if (!lightbox || !lightboxImage || !lightboxCaption) return;
     lightboxImage.src = trigger.dataset.lightbox;
-    lightboxImage.alt = trigger.dataset.caption || "Mega Safe media";
+    lightboxImage.alt = trigger.dataset.caption || "Mega Safe Security Services Sdn Bhd media";
     lightboxCaption.textContent = trigger.dataset.caption || "";
     lightbox.showModal();
   }));
@@ -79,7 +79,7 @@
   });
 
   // Email: opens the customer's email app with a standard Request Quotation format
-  // addressed to Mega Safe (blank fields are marked "-").
+  // addressed to Mega Safe Security Services Sdn Bhd (blank fields are marked "-").
   document.querySelector("#send-email")?.addEventListener("click", () => {
     if (!quotationForm.reportValidity()) return;
 
@@ -108,7 +108,7 @@
       value(fields[8][1]),
       "",
       "--------------------------------------",
-      "Sent from the Mega Safe website quotation form."
+      "Sent from the Mega Safe Security Services Sdn Bhd website quotation form."
     ].join("\r\n");
 
     const mailtoUrl = `mailto:mymegasafe.security@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -139,7 +139,7 @@
   });
 })();
 
-// Interactive 3D Mega Safe emblem: rotates only while the visitor drags it.
+// Interactive 3D Mega Safe Security Services Sdn Bhd emblem: rotates only while the visitor drags it.
 (() => {
   const emblem = document.querySelector('.hero-emblem');
   const logo = emblem?.querySelector('img');
