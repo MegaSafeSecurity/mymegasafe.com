@@ -52,7 +52,7 @@ test("mobile homepage has no horizontal overflow and visible form labels", async
   expect(widths.content).toBeLessThanOrEqual(widths.viewport);
   await page.locator("#contact").scrollIntoViewIfNeeded();
   await expect(page.locator("#quotation-form label").first()).toContainText("Name / Contact Person");
-  await expect(page.locator("#quotation-form input[name='name']")).toBeRequired();
+  expect(await page.locator("#quotation-form input[name='name']").getAttribute("required")).not.toBeNull();
 });
 
 test("quotation form blocks empty submissions using native validation", async ({ page }) => {
