@@ -1,8 +1,8 @@
-# Mega Safe website update notes
+# Mega Safe Security Services Sdn Bhd website update notes
 
 ## Updated
 - Reworked the homepage into a cleaner corporate landing page with a compact sticky navigation and a separate Explore dropdown.
-- Added an eight-item About Mega Safe quick index: Director's Message, Company Information, Services, Sector, Licensed, Projects & Experience, Media, and Contact & Proposal Request.
+- Added an eight-item About Mega Safe Security Services Sdn Bhd quick index: Director's Message, Company Information, Services, Sector, Licensed, Projects & Experience, Media, and Contact & Proposal Request.
 - Moved detailed Vision & Mission, Our Company, Management & Organisation, Our Services, Our Office, and Projects & Experience content into separate pages opened from Explore.
 - Shortened the Director's Message while retaining the core points about licensing, professionalism, client protection, trained personnel, discipline and trusted long-term partnerships.
 - Added the supplied Company Information heading and paragraph, retaining the company information table and supplied corporate assets.
