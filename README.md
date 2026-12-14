@@ -1,31 +1,31 @@
-# Mega Safe Security Services Sdn Bhd
+# MEGA SAFE — Corporate Website
 
-A responsive static corporate website for GitHub Pages. Built with plain HTML, CSS and JavaScript; no framework, package installation or build step is required.
+Responsive static corporate website for Mega Safe Security Services Sdn Bhd, built with semantic HTML, CSS and vanilla JavaScript.
 
-## Homepage and corporate pages
+## Brand lockup
+- Primary title: **MEGA SAFE**
+- Descriptor directly below: **SECURITY SERVICES SDN BHD**
+- KDN credential: **SINCE 2014**
+- SSM incorporation record: **SINCE 2003** (kept separate from the KDN licence date)
 
-- `index.html` — main homepage, About Mega Safe Security Services Sdn Bhd, Director's Message, Company Information, sectors, media, licences and proposal request.
-- `pages/vision-mission.html` — Vision & Mission.
-- `pages/our-company.html` — Company introduction and company goals.
-- `pages/management-organisation.html` — management and organisation chart.
-- `pages/our-services.html` — detailed security services.
-- `pages/our-office.html` — office information.
-- `pages/projects-experience.html` — projects and experience.
+Original supplied logo, company photographs and documents remain in `assets/mega-safe/`.
 
-The Explore menu opens these detailed corporate pages separately, keeping the homepage focused and uncluttered.
+## Pages
+- `index.html` — homepage, leadership message, company information, services, sectors, credentials, media and proposal request.
+- `pages/our-company.html`, `pages/our-services.html`, `pages/management-organisation.html`, `pages/our-office.html`, `pages/projects-experience.html`, `pages/vision-mission.html`.
 
-## Assets
+## Design and QA
+Premium corporate security direction: midnight navy, warm gold, ivory surfaces, readable typography, clear hierarchy and responsive cards. UI UX Pro Max is the primary design reference; 21st.dev is the component catalogue, while ForgeUI, UILora and Uiverse are supplementary inspiration. Components are adapted to the existing HTML/CSS stack rather than importing React/Tailwind code. Mobbin is not required.
 
-All original supplied Mega Safe Security Services Sdn Bhd assets are retained in `assets/mega-safe/`, including the logo, director portrait, organisation chart, company profile PDF, company reference image and media photographs.
+The repository includes Playwright smoke tests and GitHub Actions checks. Run locally:
 
-## Edit and preview
+```bash
+npm install --no-save --no-package-lock @playwright/test@1.66.0
+npx playwright install chromium
+npx playwright test
+```
 
-Open this folder in VS Code and open `index.html` in a browser. Keep the folder structure intact because asset paths are relative.
+The checks cover brand hierarchy, KDN/SSM date labels, navigation, page loading, mobile overflow, form labels/validation and the media lightbox.
 
-## Publish on GitHub Pages
-
-Upload the contents of this folder to the repository root, then enable **Settings → Pages → Deploy from a branch** and select the `main` branch and `/ (root)` folder.
-
-## Quotation form
-
-The form validates required customer details and opens WhatsApp with the request prepared. Email and Google Form actions remain available.
+## Quotation request
+The form validates required customer details and prepares a WhatsApp request. It also supports a `mailto:` draft and the existing Google Form. This static website does not use Supabase; do not place database credentials or secrets in front-end files.
