@@ -1,4 +1,6 @@
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
+const path = require("node:path");
 
 test("homepage uses the approved MEGA SAFE brand hierarchy", async ({ page }) => {
   await page.goto("/");
@@ -140,4 +142,25 @@ test("security coverage presents eight vector-illustrated responsive sector card
   await page.setViewportSize({ width: 430, height: 844 });
   const cardRows = await page.locator("#sector .coverage-card").evaluateAll((els) => els.slice(0, 2).map((el) => Math.round(el.getBoundingClientRect().top)));
   expect(cardRows[0]).toBe(cardRows[1]);
+});
+
+test("website source does not contain insecure HTTP resource URLs", async () => {
+  const root = path.resolve(__dirname, "..");
+  const sourceFiles = [
+    "index.html",
+    "pages/our-company.html",
+    "pages/our-services.html",
+    "pages/management-organisation.html",
+    "pages/our-office.html",
+    "pages/projects-experience.html",
+    "pages/vision-mission.html",
+    "styles.css",
+    "navigation-upgrade.css",
+    "typography-fix.css",
+    "script.js"
+  ];
+  const insecureFiles = sourceFiles.filter((file) =>
+    /http:\/\//i.test(fs.readFileSync(path.join(root, file), "utf8"))
+  );
+  expect(insecureFiles).toEqual([]);
 });
