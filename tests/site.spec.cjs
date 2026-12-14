@@ -96,8 +96,30 @@ test("responsive layouts fit common phone, tablet and desktop widths without zoo
   }
 });
 
-test("headings use the refined Manrope display typeface", async ({ page }) => {
+test("corporate typography uses Plus Jakarta Sans, Inter and JetBrains Mono", async ({ page }) => {
   await page.goto("/");
-  const font = await page.locator(".hero h1").evaluate((element) => getComputedStyle(element).fontFamily);
-  expect(font).toContain("Manrope");
+  const heading = await page.locator(".hero h1").evaluate((element) => getComputedStyle(element).fontFamily);
+  const body = await page.locator(".hero-copy").evaluate((element) => getComputedStyle(element).fontFamily);
+  const label = await page.locator(".eyebrow").first().evaluate((element) => getComputedStyle(element).fontFamily);
+  expect(heading).toContain("Plus Jakarta Sans");
+  expect(body).toContain("Inter");
+  expect(label).toContain("JetBrains Mono");
+  const fontLink = page.locator('link[href*="Plus+Jakarta+Sans"][href*="JetBrains+Mono"]');
+  await expect(fontLink).toHaveCount(1);
+  await expect(page.locator('link[rel="preconnect"][href="https://fonts.gstatic.com"]')).toHaveAttribute("crossorigin", "");
+});
+
+test("company information rows and quotation form fit narrow mobile screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/");
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    table: document.querySelector(".info-table")?.getBoundingClientRect().width,
+    form: document.querySelector(".quotation-form")?.getBoundingClientRect().width
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  expect(dimensions.table).toBeLessThanOrEqual(dimensions.viewport);
+  await page.locator("#quotation-form").scrollIntoViewIfNeeded();
+  expect(await page.locator("#quotation-form").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });

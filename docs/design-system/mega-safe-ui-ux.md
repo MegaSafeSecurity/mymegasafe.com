@@ -21,8 +21,8 @@ Premium, trustworthy corporate security design for government, GLC, corporate, i
 | Border | `#DCE2E8` | Dividers and outlines |
 
 ## Typography and layout
-- Headings: Manrope, 700–800 for a clean, confident corporate voice; body/UI: Inter, 400–700 for highly readable navigation, paragraphs and forms.
-- Body target 16px, line-height 1.6–1.8; small metadata 10–12px only.
+- Headings: Plus Jakarta Sans, 600–700 with -0.02em tracking for a modern, authoritative corporate voice; body/UI and tables: Inter, 400–500 with 1.6 line-height; compact labels, indices and credential badges: JetBrains Mono, 500, uppercase with 0.08em tracking.
+- Responsive type uses CSS clamp() from narrow phones to desktop; body target 15–16px with 1.6 line-height. Small metadata uses JetBrains Mono around 10–12px.
 - 4/8px spacing rhythm; 1320px content measure; 8/14/20px corner radii.
 - Buttons and form controls at least 48px high, 8px minimum spacing.
 
