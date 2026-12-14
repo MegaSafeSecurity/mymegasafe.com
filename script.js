@@ -181,3 +181,39 @@
     emblem.classList.remove('is-dragging');
   });
 })();
+
+
+// Lightweight pointer-following 3D tilt for the sector cards (disabled on touch/reduced motion).
+(() => {
+  const cards = document.querySelectorAll("[data-tilt]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (reduceMotion || !finePointer || !cards.length) return;
+  cards.forEach((card) => {
+    let frame = 0;
+    const move = (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const rotateY = (x - .5) * 14;
+      const rotateX = (.5 - y) * 14;
+      card.style.setProperty("--rx", rotateX.toFixed(2) + "deg");
+      card.style.setProperty("--ry", rotateY.toFixed(2) + "deg");
+      card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    };
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--mx", "50%");
+      card.style.setProperty("--my", "50%");
+    };
+    card.addEventListener("pointermove", (event) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => move(event));
+    }, { passive: true });
+    card.addEventListener("pointerleave", reset);
+    card.addEventListener("blur", reset, true);
+  });
+})();

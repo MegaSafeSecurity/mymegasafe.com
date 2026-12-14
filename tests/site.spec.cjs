@@ -5,6 +5,7 @@ test("homepage uses the approved MEGA SAFE brand hierarchy", async ({ page }) =>
   await expect(page.locator(".hero-brand")).toHaveText("MEGA SAFE");
   await expect(page.locator(".hero-sub")).toHaveText("SECURITY SERVICES SDN BHD");
   await expect(page.locator(".hero-actions a").first()).toContainText("Request a Proposal");
+  await expect(page.getByRole("link", { name: /Explore Our Services/i })).toHaveCount(0);
 });
 
 test("KDN licence and SSM incorporation dates remain distinct", async ({ page }) => {
@@ -80,6 +81,8 @@ test("footer social area contains only Instagram and Facebook", async ({ page })
   await expect(links.nth(0)).toHaveAttribute("href", "https://www.instagram.com/mymegasafe.security/");
   await expect(links.nth(1)).toHaveAttribute("href", "https://www.facebook.com/profile.php?id=61595541728299");
   await expect(page.locator(".footer-links p")).toHaveText("Follow MEGA SAFE");
+  await expect(links.nth(0).locator("svg")).toBeVisible();
+  await expect(links.nth(1).locator("svg")).toBeVisible();
 });
 
 test("responsive layouts fit common phone, tablet and desktop widths without zoom", async ({ page }) => {
@@ -122,4 +125,19 @@ test("company information rows and quotation form fit narrow mobile screens", as
   expect(dimensions.table).toBeLessThanOrEqual(dimensions.viewport);
   await page.locator("#quotation-form").scrollIntoViewIfNeeded();
   expect(await page.locator("#quotation-form").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
+
+test("security coverage presents eight vector-illustrated responsive sector cards", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#sector .coverage-card");
+  await expect(cards).toHaveCount(8);
+  await expect(page.locator("#sector .coverage-heading h2")).toContainText("Ready for the environments");
+  await expect(cards.nth(0)).toContainText("Public facilities, ministries");
+  await expect(cards.nth(7)).toContainText("Corporate functions, VIP escort");
+  await expect(page.locator("#sector .coverage-card svg")).toHaveCount(8);
+  await expect(page.locator("#sector .coverage-card").first()).not.toContainText(/[🏛🏢🏭🏗🏨🏬🏘🎪]/);
+  await page.setViewportSize({ width: 430, height: 844 });
+  const cardRows = await page.locator("#sector .coverage-card").evaluateAll((els) => els.slice(0, 2).map((el) => Math.round(el.getBoundingClientRect().top)));
+  expect(cardRows[0]).toBe(cardRows[1]);
 });

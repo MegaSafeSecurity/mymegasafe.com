@@ -74,3 +74,40 @@ html, body { max-width: 100%; overflow-x: clip; }
   .brand small { letter-spacing: .08em; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+
+/* ===== MEGA SAFE / 3D sector coverage cards ===== */
+.coverage.section-ink { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 88% 8%,rgba(212,175,55,.12),transparent 34%),linear-gradient(135deg,#091321 0%,#101d2d 58%,#0b1421 100%); }
+.coverage.section-ink::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.2; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:56px 56px; mask-image:linear-gradient(to bottom,black,transparent 88%); }
+.coverage-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-top:18px; }
+.coverage-heading-copy { max-width:790px; }
+.coverage-heading h2 { max-width:790px; margin:13px 0 0; font-size:clamp(2.2rem,4.8vw,4.25rem); line-height:1.04; letter-spacing:-.045em; }
+.coverage-heading h2 span { color:#e4c66d; }
+.coverage-intro { max-width:620px; margin:20px 0 0; color:rgba(239,243,248,.72); font-size:clamp(.94rem,1.15vw,1.05rem); line-height:1.75; }
+.coverage-heading-note { display:flex; align-items:center; gap:13px; flex:0 0 auto; padding:13px 0 13px 20px; border-left:1px solid rgba(212,175,55,.42); color:rgba(255,255,255,.65); font:500 9px/1.65 var(--font-mono); letter-spacing:.12em; }
+.coverage-note-number { color:#e4c66d; font:700 42px/.9 var(--font-heading); letter-spacing:-.06em; }
+.coverage-heading-note i { width:26px; height:1px; margin-left:3px; background:#d4af37; }
+.coverage-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:48px; border:0; perspective:1200px; }
+.coverage-grid .coverage-card { --mx:50%; --my:50%; position:relative; display:flex; flex-direction:column; min-width:0; min-height:270px; padding:22px 21px 20px; overflow:hidden; isolation:isolate; border:1px solid rgba(220,229,240,.12); border-radius:14px; color:#f6f7fa; background:linear-gradient(145deg,rgba(31,48,68,.96),rgba(13,25,40,.98)); box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.055); transform-style:preserve-3d; transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .48s cubic-bezier(.2,.75,.25,1),border-color .35s ease,box-shadow .35s ease; will-change:transform; }
+.coverage-grid .coverage-card::before { content:""; position:absolute; z-index:-1; inset:0; opacity:.9; pointer-events:none; background:radial-gradient(300px circle at var(--mx) var(--my),rgba(212,175,55,.17),transparent 58%); transition:opacity .3s ease; }
+.coverage-grid .coverage-card::after { content:""; position:absolute; z-index:-1; top:0; left:18px; right:18px; height:1px; background:linear-gradient(90deg,transparent,rgba(228,198,109,.55),transparent); }
+.coverage-card-top { display:flex; align-items:center; justify-content:space-between; color:rgba(229,235,243,.48); font:500 9px/1.4 var(--font-mono); letter-spacing:.12em; transform:translateZ(22px); }
+.coverage-index { color:#dfc16b; }
+.coverage-arrow { font:500 16px/1 var(--font-body); color:rgba(255,255,255,.48); transition:transform .3s ease,color .3s ease; }
+.sector-icon { display:grid; place-items:center; width:58px; height:58px; margin:24px 0 19px; border:1px solid rgba(212,175,55,.38); border-radius:13px; color:#e2c46c; background:linear-gradient(145deg,rgba(212,175,55,.18),rgba(212,175,55,.045)); box-shadow:0 10px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.13); transform:translateZ(38px); transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .35s ease; }
+.sector-icon svg { display:block; width:28px; height:28px; max-width:none; }
+.coverage-card h3 { margin:0 0 9px; color:#fff; font:700 clamp(1.05rem,1.15vw,1.22rem)/1.22 var(--font-heading); letter-spacing:-.025em; transform:translateZ(28px); }
+.coverage-card p { max-width:34ch; margin:0; color:rgba(235,240,247,.66); font:400 12px/1.7 var(--font-body); transform:translateZ(20px); }
+.coverage-card-rule { width:34px; height:2px; margin-top:auto; padding-top:18px; background:linear-gradient(90deg,#d4af37,rgba(212,175,55,0)); background-clip:content-box; transform:translateZ(18px); }
+.coverage-card:hover,.coverage-card:focus-within { border-color:rgba(212,175,55,.5); box-shadow:0 22px 44px rgba(0,0,0,.3),0 0 0 1px rgba(212,175,55,.08); }
+.coverage-card:hover .sector-icon { transform:translateZ(48px) scale(1.06); box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 24px rgba(212,175,55,.12); }
+.coverage-card:hover .coverage-arrow { color:#e2c46c; transform:translate(3px,-3px); }
+.coverage-card:focus-visible { outline:2px solid #e2c46c; outline-offset:4px; }
+.footer-socials { display:flex; gap:10px; margin-top:7px; }
+.footer-links .social-icon-link { display:inline-flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid rgba(255,255,255,.16); border-radius:8px; color:rgba(255,255,255,.78); background:rgba(255,255,255,.045); font:500 11px/1 var(--font-body); text-decoration:none; transition:color .25s,border-color .25s,background .25s,transform .25s; }
+.footer-links .social-icon-link svg { display:block; width:17px; height:17px; flex:0 0 17px; }
+.footer-links .social-icon-link:hover { color:#f1d57d; border-color:rgba(212,175,55,.55); background:rgba(212,175,55,.09); transform:translateY(-2px); }
+@media (max-width:1100px) { .coverage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .coverage-grid .coverage-card { min-height:245px; } }
+@media (max-width:680px) { .coverage-heading { align-items:flex-start; gap:18px; } .coverage-heading-note { gap:8px; padding:8px 0 8px 12px; } .coverage-note-number { font-size:32px; } .coverage-heading-note i { display:none; } .coverage-heading h2 { font-size:clamp(2rem,8.8vw,3rem); } .coverage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin-top:30px; } .coverage-grid .coverage-card { min-height:250px; padding:17px 15px; border-radius:12px; } .sector-icon { width:50px; height:50px; margin:20px 0 16px; } .sector-icon svg { width:25px; height:25px; } .coverage-card h3 { font-size:1rem; } .coverage-card p { font-size:11px; } .footer-socials { flex-wrap:wrap; } }
+@media (max-width:390px) { .coverage-grid { grid-template-columns:1fr; } .coverage-grid .coverage-card { min-height:218px; } .coverage-heading-note { display:none; } }
+@media (hover:none), (prefers-reduced-motion:reduce) { .coverage-grid .coverage-card { transform:none!important; transition:border-color .2s ease,box-shadow .2s ease; will-change:auto; } .coverage-card:hover .sector-icon { transform:translateZ(0); } }
