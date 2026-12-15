@@ -164,3 +164,25 @@ test("website source does not contain insecure HTTP resource URLs", async () => 
   );
   expect(insecureFiles).toEqual([]);
 });
+
+
+test("security coverage uses one gold index and no legacy coloured decoration", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#sector .coverage-index")).toHaveText(["01","02","03","04","05","06","07","08"]);
+  const firstCard = page.locator("#sector .coverage-card").first();
+  const styles = await firstCard.evaluate((card) => ({
+    indexDisplay: getComputedStyle(card.querySelector(".coverage-index")).display,
+    indexBackground: getComputedStyle(card.querySelector(".coverage-index")).backgroundColor,
+    ruleDisplay: getComputedStyle(card.querySelector(".coverage-card-rule")).display,
+    iconBackground: getComputedStyle(card.querySelector(".sector-icon")).backgroundImage
+  }));
+  expect(styles.indexDisplay).toBe("block");
+  expect(styles.indexBackground).toBe("rgba(0, 0, 0, 0)");
+  expect(styles.ruleDisplay).toBe("none");
+  expect(styles.iconBackground).not.toBe("none");
+  for (const [width, columns] of [[1440,4],[768,2],[375,1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const actual = await page.locator("#sector .coverage-grid").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+    expect(actual, `coverage columns at ${width}px`).toBe(columns);
+  }
+});
