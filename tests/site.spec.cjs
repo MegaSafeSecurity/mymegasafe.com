@@ -186,3 +186,14 @@ test("security coverage uses one gold index and no legacy coloured decoration", 
     expect(actual, `coverage columns at ${width}px`).toBe(columns);
   }
 });
+
+
+test("security coverage 3D tilt remains active after reveal animation", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const card = page.locator("#sector .coverage-card").first();
+  await card.scrollIntoViewIfNeeded();
+  const bounds = await card.boundingBox();
+  await page.mouse.move(bounds.x + bounds.width * 0.8, bounds.y + bounds.height * 0.25);
+  await expect.poll(() => card.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+});

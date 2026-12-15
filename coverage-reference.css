@@ -243,3 +243,11 @@
   font:500 13px/1.4 "JetBrains Mono",monospace!important;
 }
 .coverage-grid .coverage-card .coverage-card-rule { display:none!important; }
+
+/* Keep the card's perspective transform after the global reveal animation finishes. */
+.js .coverage-grid .coverage-card.reveal.is-visible {
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
+}
+@media (hover:none),(prefers-reduced-motion:reduce) {
+  .js .coverage-grid .coverage-card.reveal.is-visible { transform:none; }
+}
