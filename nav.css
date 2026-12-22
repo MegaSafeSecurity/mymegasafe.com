@@ -1,0 +1,15 @@
+/* Shared header and drawer for the older subpages. IDs outrank the old stylesheets. */
+header#site-header,header#site-header *,div#explore-panel,div#explore-panel *{all:revert;box-sizing:border-box}
+header#site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px clamp(20px,6vw,88px);background:#0B132B;color:#fff;font-family:Inter,sans-serif}
+#site-header .brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;text-decoration:none;font:700 17px/1.2 'Plus Jakarta Sans',sans-serif}#site-header .brand img{width:44px;height:48px;object-fit:contain}#site-header em{display:block;font:400 10px Inter,sans-serif;color:#cbd5e1}#site-header small{font-size:9px;color:#D4AF37}
+#site-header .top-nav{display:flex;gap:22px;font-size:13px}#site-header .top-nav a{color:#fff;text-decoration:none}#site-header .top-nav a:hover{color:#D4AF37}
+#site-header .header-cta{padding:9px 14px;border-radius:6px;background:#D4AF37;color:#0B132B;font:700 12px 'Plus Jakarta Sans',sans-serif;text-decoration:none;white-space:nowrap}
+#site-header .explore-toggle{flex:none;width:46px;height:44px;padding:0;background:none;border:1px solid #ffffff55;border-radius:8px;cursor:pointer}#site-header .explore-toggle span{display:block;width:20px;height:2px;margin:4px auto;background:#fff}
+div#explore-panel:not([hidden]){position:fixed;z-index:100;inset:0 0 0 auto;width:min(360px,88vw);overflow:auto;padding:20px 28px;background:#1C2541;color:#fff;box-shadow:0 0 0 100vmax #0009;font:15px Inter,sans-serif}
+#explore-panel a{display:block;padding:12px 0;border-bottom:1px solid #ffffff1f;color:#fff;text-decoration:none}#explore-panel a:hover{color:#D4AF37}#explore-panel p{margin:24px 0 4px;color:#D4AF37;font-weight:600}
+#explore-panel .drawer-close{display:block;margin-left:auto;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+#explore-panel .pages{display:block;counter-reset:n}#explore-panel .pages a::before{counter-increment:n;content:counter(n,decimal-leading-zero);display:inline-block;width:36px;color:#D4AF37;font:500 12px 'JetBrains Mono',monospace}
+#explore-panel .quick{display:none}
+@media(max-width:1180px){header#site-header #main-nav,#site-header .top-nav{display:none}#explore-panel .quick{display:block}}
+@media(max-width:479px){#site-header .header-cta{display:none}}
+div#explore-panel[hidden]{display:none!important}
