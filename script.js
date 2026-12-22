@@ -59,6 +59,7 @@
       ["Company / Organisation", data.get("company")],
       ["Phone", data.get("phone")],
       ["Email", data.get("email")],
+      ["Service Required", data.get("service")],
       ["Premises Location", data.get("location")],
       ["Premises Type", data.get("premises")],
       ["Guards Required", data.get("guards")],
@@ -99,13 +100,14 @@
       `Email : ${value(fields[3][1])}`,
       "",
       "SECURITY REQUIREMENT",
-      `Premises Location : ${value(fields[4][1])}`,
-      `Premises Type : ${value(fields[5][1])}`,
-      `Estimated Number of Guards Required : ${value(fields[6][1])}`,
-      `Service Start Date : ${value(fields[7][1])}`,
+      `Service Required : ${value(fields[4][1])}`,
+      `Premises Location : ${value(fields[5][1])}`,
+      `Premises Type : ${value(fields[6][1])}`,
+      `Estimated Number of Guards Required : ${value(fields[7][1])}`,
+      `Service Start Date : ${value(fields[8][1])}`,
       "",
       "SCOPE OF WORK / SECURITY REQUIREMENTS",
-      value(fields[8][1]),
+      value(fields[9][1]),
       "",
       "--------------------------------------",
       "Sent from the Mega Safe Security Services Sdn Bhd website quotation form."
@@ -121,22 +123,17 @@
   const toggle = document.querySelector('.explore-toggle');
   const panel = document.querySelector('#explore-panel');
   if (!toggle || !panel) return;
-  const close = () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    panel.hidden = true;
+  const set = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    document.body.classList.toggle('drawer-open', open);
   };
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    panel.hidden = open;
-  });
-  panel.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
-  document.addEventListener('click', event => {
-    if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') close();
-  });
+  const close = () => { if (!panel.hidden) { set(false); toggle.focus(); } };
+  toggle.addEventListener('click', () => { set(panel.hidden); if (!panel.hidden) panel.querySelector('button, a').focus(); });
+  panel.querySelector('.drawer-close')?.addEventListener('click', close);
+  panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => set(false)));
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 
 // Interactive 3D Mega Safe Security Services Sdn Bhd emblem: rotates only while the visitor drags it.
@@ -217,3 +214,27 @@
     card.addEventListener("blur", reset, true);
   });
 })();
+
+// Hero spotlight.
+(() => {
+  const hero = document.querySelector('.hero');
+  hero?.addEventListener('pointermove', e => {
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', `${e.clientX - box.left}px`);
+    hero.style.setProperty('--my', `${e.clientY - box.top}px`);
+  }, { passive: true });
+})();
+
+// Ripple from the point of press.
+document.addEventListener('pointerdown', event => {
+  const target = event.target.closest('.button, .header-cta, .contact-actions a, #ferris-root button:not([data-gondola])');
+  if (!target) return;
+  const box = target.getBoundingClientRect();
+  const dot = document.createElement('span');
+  dot.className = 'ripple';
+  dot.setAttribute('aria-hidden', 'true');
+  dot.style.left = `${event.clientX - box.left}px`;
+  dot.style.top = `${event.clientY - box.top}px`;
+  target.append(dot);
+  setTimeout(() => dot.remove(), 500);
+});
