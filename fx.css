@@ -1,0 +1,24 @@
+/* One effect per button type. 200ms motion, press feedback, visible focus (UI UX Pro Max UX guidelines). */
+a,button,.pills span{transition:transform .2s,background-color .2s,background-size .3s,color .2s,border-color .2s,box-shadow .2s,padding .2s,letter-spacing .2s}
+:is(.button,.header-cta,.explore-toggle,.contact-actions a,.social-icon-link,.media-card,#ferris-root button,.drawer-close):active{transform:scale(.96)}
+:is(a,button):focus-visible{outline:3px solid #D4AF37;outline-offset:2px}
+:is(.button,.header-cta,.contact-actions a,#ferris-root button:not([data-gondola])){position:relative;overflow:hidden;cursor:pointer}
+/* gold: shimmer sweep */
+.button-gold::after,.button-red::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fffc,transparent);transition:left .5s}.button-gold:hover::after,.button-red:hover::after{left:130%}
+/* secondary: fill from left */
+.button:not(.button-gold):not(.button-red):not(.header-cta){background-image:linear-gradient(#D4AF37,#D4AF37);background-repeat:no-repeat;background-size:0 100%}.button:not(.button-gold):not(.button-red):not(.header-cta):hover{background-size:100% 100%;color:#0B132B}
+/* header CTA: glow pulse */
+#site-header .header-cta:hover{animation:glow 1.2s infinite}@keyframes glow{0%{box-shadow:0 0 0 0 #D4AF37aa}100%{box-shadow:0 0 0 12px #D4AF3700}}
+/* hamburger: staggered bars */
+#site-header .explore-toggle span{transition:width .2s}#site-header .explore-toggle:hover{border-color:#D4AF37}#site-header .explore-toggle:hover span:nth-child(2){width:12px}
+/* top links: underline grows. drawer links: slide with arrow */
+#site-header .top-nav a{background:linear-gradient(#D4AF37,#D4AF37) 50% 100%/0 2px no-repeat;padding:8px 0;border:0}#site-header .top-nav a:hover{background-size:100% 2px}
+#explore-panel a::after{content:"→";float:right;opacity:0;transform:translateX(-8px);transition:.2s}#explore-panel a:hover{padding-left:8px}#explore-panel a:hover::after{opacity:1;transform:none}
+/* contact tiles lift, pills pop, social rotate, text links spread */
+.contact-actions a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0006}
+.pills input:checked+span{animation:pop .25s}@keyframes pop{50%{transform:scale(1.07)}}.pills span:hover{border-color:#D4AF37}
+.social-icon-link svg{transition:transform .3s}.social-icon-link:hover svg{transform:rotate(-12deg) scale(1.25)}
+.service-item>a:hover,.text-link:hover{letter-spacing:.04em}
+#ferris-root button:not([data-gondola]):hover{box-shadow:0 0 0 4px #D4AF3755}.media-card img{transition:transform .3s}.media-card:hover img{transform:scale(1.06)}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#D4AF3799;pointer-events:none;animation:ripple .5s forwards}@keyframes ripple{to{transform:scale(12);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.ripple{display:none}}
