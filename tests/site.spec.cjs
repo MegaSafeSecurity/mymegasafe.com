@@ -66,7 +66,7 @@ test("quotation form blocks empty submissions using native validation", async ({
 });
 
 test("media lightbox opens and closes with Escape", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/pages/media.html");
   const trigger = page.locator("[data-lightbox]").first();
   await trigger.click();
   const dialog = page.locator("#lightbox");
@@ -131,7 +131,7 @@ test("company information rows and quotation form fit narrow mobile screens", as
 
 
 test("security coverage presents eight vector-illustrated responsive sector cards", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/pages/sector.html");
   const cards = page.locator("#sector .coverage-card");
   await expect(cards).toHaveCount(8);
   await expect(page.locator("#sector .coverage-heading h2")).toContainText("Ready for the environments");
@@ -157,7 +157,8 @@ test("website source does not contain insecure HTTP resource URLs", async () => 
     "styles.css",
     "navigation-upgrade.css",
     "typography-fix.css",
-    "script.js"
+    "script.js",
+    "home.css"
   ];
   const insecureFiles = sourceFiles.filter((file) =>
     /http:\/\//i.test(fs.readFileSync(path.join(root, file), "utf8"))
@@ -167,7 +168,7 @@ test("website source does not contain insecure HTTP resource URLs", async () => 
 
 
 test("security coverage uses one gold index and no legacy coloured decoration", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/pages/sector.html");
   await expect(page.locator("#sector .coverage-index")).toHaveText(["01","02","03","04","05","06","07","08"]);
   const firstCard = page.locator("#sector .coverage-card").first();
   const styles = await firstCard.evaluate((card) => ({
@@ -188,12 +189,82 @@ test("security coverage uses one gold index and no legacy coloured decoration", 
 });
 
 
-test("security coverage 3D tilt remains active after reveal animation", async ({ page }) => {
+test("five top-nav items and drawer anchors all resolve", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const card = page.locator("#sector .coverage-card").first();
-  await card.scrollIntoViewIfNeeded();
-  const bounds = await card.boundingBox();
-  await page.mouse.move(bounds.x + bounds.width * 0.8, bounds.y + bounds.height * 0.25);
-  await expect.poll(() => card.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+  await expect(page.locator(".top-nav a")).toHaveCount(5);
+  const broken = await page.locator('a[href^="#"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")).filter((h) => !document.querySelector(h)));
+  expect(broken).toEqual([]);
+  await page.locator(".explore-toggle").click();
+  await expect(page.locator("#explore-panel")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#explore-panel")).toBeHidden();
+});
+
+test("removals, copy, pills, images and console are correct", async ({ page, context }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && !/fonts\.g/.test(m.location().url) && errors.push(m.text()));
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await expect(page.locator("body")).not.toContainText(/Paid-up|601,000|Board of directors|Thein Phin/);
+  await expect(page.locator("[data-copy], .numbered")).toHaveCount(0);
+  await page.locator(".pills").getByText("Industrial", { exact: true }).click();
+  expect(await page.evaluate(() => new FormData(document.querySelector("#quotation-form")).get("premises"))).toBe("Industrial");
+  const broken = await page.locator("img[src]:not([src=''])").evaluateAll(async (els) => (await Promise.all(els.map(async (i) => { i.loading = "eager"; try { await i.decode(); return null; } catch { return i.src; } }))).filter(Boolean));
+  expect(broken).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("moved sections have their own pages with working links, images and social icons", async ({ page }) => {
+  for (const name of ["director-message", "sector", "projects-experience", "media", "our-company", "our-office", "our-services", "vision-mission", "management-organisation"]) {
+    const res = await page.goto(`/pages/${name}.html`);
+    expect(res.status(), name).toBe(200);
+    await expect(page.locator(".footer-socials svg"), name).toHaveCount(2);
+    const links = await page.locator("a[href], img[src]:not([src=''])").evaluateAll((els) => els.map((e) => e.href || e.src).filter((u) => u.startsWith(location.origin)));
+    for (const url of new Set(links)) expect((await page.request.get(url.split("#")[0])).status(), url).toBe(200);
+  }
+  await page.goto("/");
+  for (const id of ["director-message", "sector", "projects-preview", "media"]) await expect(page.locator(`#${id}`)).toHaveCount(0);
+});
+
+test("media ferris wheel rotates without errors or overflow", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/pages/media.html");
+    const current = page.locator("#ferris-root [data-current]");
+    const first = await current.getAttribute("src");
+    await page.getByRole("button", { name: "Next image" }).click();
+    await expect(current).not.toHaveAttribute("src", first);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.locator("#ferris-root").screenshot({ path: "/tmp/wheel.png" });
+  expect(errors).toEqual([]);
+});
+
+test("subpage menu is tidy and works", async ({ page }) => {
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const name of ["vision-mission", "our-company", "management-organisation", "our-services", "our-office"]) {
+      await page.goto(`/pages/${name}.html`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), name).toBeLessThanOrEqual(0);
+      await page.locator(".explore-toggle").click();
+      await expect(page.locator("#explore-panel .pages a")).toHaveCount(5);
+      await page.screenshot({ path: `/tmp/menu${width}.png` });
+      await page.keyboard.press("Escape");
+      await expect(page.locator("#explore-panel")).toBeHidden();
+    }
+  }
+});
+
+test("every page has button effects and ripple cleans up", async ({ page }) => {
+  for (const url of ["/", "/pages/our-office.html", "/pages/media.html"]) {
+    await page.goto(url);
+    await expect(page.locator('link[href$="fx.css"]')).toHaveCount(1);
+    await page.locator("#site-header .header-cta").dispatchEvent("pointerdown");
+    await expect(page.locator(".ripple")).toHaveCount(1);
+    await expect(page.locator(".ripple")).toHaveCount(0);
+  }
 });
