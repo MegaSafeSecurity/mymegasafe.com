@@ -192,7 +192,7 @@ test("security coverage uses one gold index and no legacy coloured decoration", 
 test("five top-nav items and drawer anchors all resolve", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await expect(page.locator(".top-nav a")).toHaveCount(5);
+  await expect(page.locator(".icon-menu a")).toHaveCount(5);
   const broken = await page.locator('a[href^="#"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")).filter((h) => !document.querySelector(h)));
   expect(broken).toEqual([]);
   await page.locator(".explore-toggle").click();
@@ -228,19 +228,19 @@ test("moved sections have their own pages with working links, images and social 
   for (const id of ["director-message", "sector", "projects-preview", "media"]) await expect(page.locator(`#${id}`)).toHaveCount(0);
 });
 
-test("media ferris wheel rotates without errors or overflow", async ({ page }) => {
+test("media orbit carousel rotates without errors or overflow", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/pages/media.html");
-    const current = page.locator("#ferris-root [data-current]");
+    const current = page.locator("#orbit [data-current]");
     const first = await current.getAttribute("src");
     await page.getByRole("button", { name: "Next image" }).click();
     await expect(current).not.toHaveAttribute("src", first);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
-  await page.locator("#ferris-root").screenshot({ path: "/tmp/wheel.png" });
+  await page.locator("#orbit").screenshot({ path: `/tmp/orbit.png`, animations: "disabled" });
   expect(errors).toEqual([]);
 });
 
@@ -267,4 +267,33 @@ test("every page has button effects and ripple cleans up", async ({ page }) => {
     await expect(page.locator(".ripple")).toHaveCount(1);
     await expect(page.locator(".ripple")).toHaveCount(0);
   }
+});
+
+test("SEO files, canonical and structured data are valid on every page", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  expect(urls).toHaveLength(10);
+  expect((await request.get("/robots.txt")).status()).toBe(200);
+  for (const url of urls) {
+    await page.goto(new URL(url).pathname);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+    await expect(page.locator("h1"), url).toHaveCount(1);
+    JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  }
+});
+
+test("new homepage sections work and fit all target viewports", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  for (const [width, height] of [[360,800],[390,844],[430,932],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}`).toBeLessThanOrEqual(0);
+    await expect(page.locator(".mobile-bar")).toBeVisible({ visible: width < 768 });
+    await page.locator(".hero-photo img").evaluate((i) => i.decode());
+    await page.screenshot({ path: `/tmp/home-${width}.png`, animations: "disabled" });
+  }
+  await page.locator("#faq summary").first().click();
+  await expect(page.locator("#faq details p").first()).toBeVisible();
+  expect(errors).toEqual([]);
 });
