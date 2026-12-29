@@ -51,71 +51,53 @@
 
   const quotationForm = document.querySelector("#quotation-form");
   const formMessage = quotationForm?.querySelector(".form-message");
-
   const collectFields = () => {
     const data = new FormData(quotationForm);
+    const selected = (name) => data.getAll(name).filter(Boolean).join(", ") || "-";
+    const value = (name) => String(data.get(name) || "").trim() || "-";
     return [
-      ["Name", data.get("name")],
-      ["Company / Organisation", data.get("company")],
-      ["Phone", data.get("phone")],
-      ["Email", data.get("email")],
-      ["Service Required", data.get("service")],
-      ["Premises Location", data.get("location")],
-      ["Premises Type", data.get("premises")],
-      ["Guards Required", data.get("guards")],
-      ["Service Start Date", data.get("date")],
-      ["Security Requirements", data.get("requirements")]
+      ["Nama penuh / PIC", value("name")], ["Syarikat / organisasi", value("company")],
+      ["Telefon", value("phone")], ["E-mel", value("email")], ["Jenis premis", value("premises")],
+      ["Alamat penuh lokasi", value("location")], ["Risiko / keperluan kawalan", value("risks")],
+      ["Jenis khidmat", selected("service")], ["Bilangan pengawal setiap syif", value("guards")],
+      ["Waktu operasi", value("schedule")], ["Hari bertugas", value("days")],
+      ["Tarikh mula bertugas", value("startDate")], ["Tempoh kontrak", value("contract")],
+      ["Kriteria jantina pengawal", value("guardGender")], ["Bahasa", value("languages")],
+      ["Kemahiran khusus", value("skills")], ["Kemudahan sedia ada", selected("facilities")],
+      ["Kemudahan lain", value("otherFacilities")], ["Nama PIC", value("picName")],
+      ["Jawatan PIC", value("picPosition")], ["Lawatan tapak diperlukan", value("surveyNeeded")],
+      ["Tarikh cadangan lawatan tapak", value("surveyDate")], ["Masa cadangan lawatan tapak", value("surveyTime")]
     ];
   };
-
+  const buildMessage = () => {
+    const fields = collectFields();
+    const groups = [
+      ["01 · MAKLUMAT PELANGGAN & PREMIS", fields.slice(0, 7)],
+      ["02 · KEPERLUAN PERKHIDMATAN & JADUAL", fields.slice(7, 13)],
+      ["03 · KEMUDAHAN & KRITERIA TAMBAHAN", fields.slice(13, 18)],
+      ["04 · LAWATAN TAPAK (SITE SURVEY) & RUJUKAN", fields.slice(18)]
+    ];
+    return ["PERMOHONAN PROPOSAL & SEBUT HARGA — MEGA SAFE SECURITY SERVICES SDN BHD", "",
+      ...groups.flatMap(([heading, items]) => [heading, ...items.map(([label, value]) => `${label}: ${value}`), ""])
+    ].join("\n");
+  };
+  const hasService = () => Boolean(quotationForm?.querySelector('input[name="service"]:checked'));
   quotationForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!quotationForm.reportValidity()) return;
-
-    const fields = collectFields().filter(([, value]) => value);
-    const message = ["Quotation Request — Mega Safe Security Services Sdn Bhd", "", ...fields.map(([label, value]) => `${label}: ${value}`)].join("\n");
-    const whatsappUrl = `https://wa.me/60109142789?text=${encodeURIComponent(message)}`;
-    if (formMessage) formMessage.textContent = "Opening WhatsApp with your quotation details…";
-    window.open(whatsappUrl, "_blank", "noopener");
+    if (!hasService()) { formMessage.textContent = "Sila pilih sekurang-kurangnya satu jenis khidmat."; return; }
+    const url = `https://wa.me/60109142789?text=${encodeURIComponent(buildMessage())}`;
+    if (formMessage) formMessage.textContent = "WhatsApp dibuka dengan butiran permohonan anda. Sila semak mesej sebelum menghantarnya.";
+    window.open(url, "_blank", "noopener");
   });
-
-  // Email: opens the customer's email app with a standard Request Quotation format
-  // addressed to Mega Safe Security Services Sdn Bhd (blank fields are marked "-").
   document.querySelector("#send-email")?.addEventListener("click", () => {
-    if (!quotationForm.reportValidity()) return;
-
-    const fields = collectFields();
-    const value = (v) => (v && String(v).trim()) || "-";
-    const company = value(fields[1][1]);
-    const subject = `Request for Quotation - ${company} - Mega Safe Security Services Sdn Bhd`;
-    const body = [
-      "REQUEST FOR QUOTATION",
-      "Mega Safe Security Services Sdn Bhd",
-      "======================================",
-      "",
-      "CUSTOMER DETAILS",
-      `Name / Contact Person : ${value(fields[0][1])}`,
-      `Company / Organisation : ${company}`,
-      `Phone Number : ${value(fields[2][1])}`,
-      `Email : ${value(fields[3][1])}`,
-      "",
-      "SECURITY REQUIREMENT",
-      `Service Required : ${value(fields[4][1])}`,
-      `Premises Location : ${value(fields[5][1])}`,
-      `Premises Type : ${value(fields[6][1])}`,
-      `Estimated Number of Guards Required : ${value(fields[7][1])}`,
-      `Service Start Date : ${value(fields[8][1])}`,
-      "",
-      "SCOPE OF WORK / SECURITY REQUIREMENTS",
-      value(fields[9][1]),
-      "",
-      "--------------------------------------",
-      "Sent from the Mega Safe Security Services Sdn Bhd website quotation form."
-    ].join("\r\n");
-
-    const mailtoUrl = `mailto:mymegasafe.security@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if (formMessage) formMessage.textContent = "Opening your email app with the quotation request…";
-    window.location.href = mailtoUrl;
+    if (!quotationForm?.reportValidity()) return;
+    if (!hasService()) { formMessage.textContent = "Sila pilih sekurang-kurangnya satu jenis khidmat."; return; }
+    const subject = "Permohonan Proposal & Sebut Harga — Mega Safe Security Services";
+    const body = buildMessage() + "\n\nTerima kasih kerana menghubungi Mega Safe Security Services Sdn Bhd.";
+    const mailto = `mailto:mymegasafe.security@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (formMessage) formMessage.textContent = "Aplikasi e-mel dibuka dengan butiran permohonan anda.";
+    window.location.href = mailto;
   });
 })();
 // Compact corporate navigation: detailed pages stay out of the homepage layout.
